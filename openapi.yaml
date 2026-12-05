@@ -39,7 +39,7 @@ paths:
       summary: Read incoming messages for a mailbox
       description: |
         Returns incoming-message data for the requested mailbox.
-        When mailbox-level credential authorization is required, pass the issued mailbox password in X-Mailbox-Password.
+        Pass the mailbox's current password in X-Mailbox-Password.
       operationId: getMailboxMessages
       parameters:
         - $ref: '#/components/parameters/Email'
@@ -58,7 +58,7 @@ paths:
       summary: Read the latest verification-code result for a mailbox
       description: |
         Returns the latest verification-code extraction result for the requested mailbox.
-        When mailbox-level credential authorization is required, pass the issued mailbox password in X-Mailbox-Password.
+        Pass the mailbox's current password in X-Mailbox-Password.
       operationId: getMailboxLatestCode
       parameters:
         - $ref: '#/components/parameters/Email'
@@ -89,8 +89,8 @@ components:
     MailboxPassword:
       name: X-Mailbox-Password
       in: header
-      required: false
-      description: Mailbox password from the issued order when credential-authorized reads are required.
+      required: true
+      description: Current password of the requested mailbox. Send this header with the API token.
       schema:
         type: string
   responses:

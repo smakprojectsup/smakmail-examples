@@ -42,6 +42,19 @@ SmakMail mailboxes are receive-only. These examples do not configure SMTP or out
 
 ## Python API client
 
+Read incoming messages and the latest extracted code from an existing mailbox using Python 3.10 or later. Set your API token, full mailbox email and current mailbox password, then run the example from the repository root:
+
+```bash
+export SMAKMAIL_API_KEY='replace_with_your_api_token'
+export SMAKMAIL_EMAIL='mailbox@example.com'
+export SMAKMAIL_MAILBOX_PASSWORD='replace_with_current_mailbox_password'
+PYTHONPATH=src python3 examples/api_read.py
+```
+
+This example uses Python's standard library. It makes two authenticated GET requests and prints their JSON results. An empty inbox or missing code depends on the live mailbox contents. Keep the output private because it may contain message data or verification codes. The script reads exported environment variables. A `.env` file requires loading it into your environment first.
+
+The current mailbox password is required for mailbox reads even when you already have an API token. See the [API documentation](https://smakmail.com/en/docs/api) and [live API OpenAPI](https://api.smakmail.com/api/v1/openapi.json).
+
 Example:
 
 ```python
@@ -53,18 +66,18 @@ client = SmakMailClient(os.environ["SMAKMAIL_API_KEY"])
 
 messages = client.mailbox_messages(
     os.environ["SMAKMAIL_EMAIL"],
-    mailbox_password=os.environ.get("SMAKMAIL_MAILBOX_PASSWORD"),
+    mailbox_password=os.environ["SMAKMAIL_MAILBOX_PASSWORD"],
 )
 print(messages)
 
 latest_code = client.mailbox_latest_code(
     os.environ["SMAKMAIL_EMAIL"],
-    mailbox_password=os.environ.get("SMAKMAIL_MAILBOX_PASSWORD"),
+    mailbox_password=os.environ["SMAKMAIL_MAILBOX_PASSWORD"],
 )
 print(latest_code)
 ```
 
-The API key is sent as `Authorization: Bearer <API_KEY>` and identifies the API caller. `X-Mailbox-Password` is sent when `mailbox_password` is provided. It is used for credential-authorized mailbox reads where required. Reading a mailbox owned by another SmakMail account with mailbox credentials is a Developer API capability and does not grant access to that owner's account, billing, API keys or mailbox management.
+The API key is sent as `Authorization: Bearer <API_KEY>` and identifies the API caller. Send the mailbox's current password as `X-Mailbox-Password` on mailbox reads. Reading a mailbox owned by another SmakMail account with mailbox credentials is a Developer API capability and does not grant access to that owner's account, billing, API keys or mailbox management.
 
 The client intentionally returns the live API JSON as-is instead of freezing response schemas in this repository.
 
