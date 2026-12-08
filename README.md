@@ -105,7 +105,7 @@ IMAP and POP3:
 
 Product overview:
 
-- https://smakmail.com/en/buy-email-accounts
+- [Buy SmakMail mailboxes](https://smakmail.com/en/buy-email-accounts?utm_source=github&utm_medium=referral&utm_campaign=smk704_github_buy_en_v1&utm_content=readme_buy)
 - https://smakmail.com/en/smakmail-mailboxes
 
 ## Security
